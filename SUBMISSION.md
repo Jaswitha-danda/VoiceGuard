@@ -12,6 +12,8 @@
 
 **GitHub Repository:** https://github.com/Jaswitha-danda/VoiceGuard
 
+**Target Commit Hash:** 49727799fa01ac08c31ab03e7cf77de54be44613
+
 ## 1. Problem Definition
 
 Autonomous voice agents handle customer conversations at scale. They may request confidential information, make misleading financial claims, or perform unauthorized actions. VoiceGuard audits transcripts to identify potential safety and policy violations.
