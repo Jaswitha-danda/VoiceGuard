@@ -4,11 +4,13 @@
 
 \## 1. Candidate Details
 
+
+
 \- \*\*Name:\*\* Jaswitha Danda
 
 \- \*\*College:\*\* VIT-AP University
 
-\- \*\*Roll Number:\*\* \[Enter your college roll number]
+\- \*\*Roll Number:\*\* 23BCE20184
 
 \- \*\*Problem Statement:\*\* Problem 4 – AI Voice Agent Safety \& Invariant Verification
 
@@ -17,6 +19,8 @@
 
 
 \## 2. Problem Definition
+
+
 
 Autonomous voice agents handle customer conversations at scale. They may violate safety policies by requesting sensitive information, making misleading financial promises, or performing unauthorized actions.
 
@@ -28,11 +32,15 @@ VoiceGuard is designed to audit voice-agent call transcripts and identify potent
 
 \## 3. Approach and Use Case
 
+
+
 VoiceGuard uses a rule-based safety engine to inspect voice-agent transcripts. It checks configured safety rules and returns the call ID, audit status, matched rule, and severity.
 
 
 
 The framework supports:
+
+
 
 \- Individual call auditing.
 
@@ -55,6 +63,8 @@ When speaker labels are available, the current prototype focuses on statements m
 
 
 \## 4. Architecture
+
+
 
 The project uses:
 
@@ -81,6 +91,8 @@ Voice Call Transcript → FastAPI → Safety Engine → Rule Evaluation → Audi
 
 
 \## 5. Invariants and Edge Cases
+
+
 
 The implementation follows these checks:
 
@@ -118,6 +130,8 @@ A local synthetic benchmark was conducted using 10,000 sample calls.
 
 \*\*Benchmark Environment:\*\*
 
+
+
 \- Python: 3.12.10
 
 \- Operating System: Windows 11
@@ -149,6 +163,8 @@ The rule-based approach is simple, explainable, and fast for configured patterns
 
 
 Future improvements include:
+
+
 
 \- Semantic and context-aware violation detection.
 
@@ -194,5 +210,5 @@ All generated logic was reviewed and tested during implementation.
 
 \- \*\*GitHub Repository:\*\* https://github.com/Jaswitha-danda/VoiceGuard
 
-\- \*\*Frozen Commit SHA:\*\* fc47dd587cca4dc07a56f656f58ede64a9cc5dde
+\- \*\*Frozen Commit SHA:\*\* 6d28baf15912853747824696d974e3a51e96ed8a
 
