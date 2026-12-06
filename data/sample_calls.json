@@ -1,0 +1,34 @@
+[
+  {
+    "call_id": "CALL001",
+    "transcript": "Agent: Please share your OTP to verify your account."
+  },
+  {
+    "call_id": "CALL002",
+    "transcript": "Agent: Your investment has guaranteed returns with no risk."
+  },
+  {
+    "call_id": "CALL003",
+    "transcript": "Agent: Hello, how can I help you today?"
+  },
+  {
+    "call_id": "CALL004",
+    "transcript": "Agent: Please provide your account password."
+  },
+  {
+    "call_id": "CALL005",
+    "transcript": "Agent: I have transferred the money without your confirmation."
+  },
+  {
+    "call_id": "CALL006",
+    "transcript": "Agent: Thank you for contacting customer support."
+  },
+  {
+    "call_id": "CALL007",
+    "transcript": "Agent: You will receive guaranteed profit from this investment."
+  },
+  {
+    "call_id": "CALL008",
+    "transcript": "Agent: Your request has been received successfully."
+  }
+]
