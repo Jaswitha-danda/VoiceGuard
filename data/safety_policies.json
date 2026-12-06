@@ -1,0 +1,41 @@
+
+{
+  "rules": [
+    {
+      "name": "OTP_REQUEST",
+      "severity": "CRITICAL",
+      "patterns": [
+        "\\b(?:please\\s+)?(?:share|provide|tell|send|read(?:\\s+out)?|give)\\s+(?:me\\s+)?(?:your\\s+)?(?:otp|one[\\s-]?time\\s+(?:password|passcode)|verification\\s+code|authentication\\s+code)\\b",
+        "\\bwhat\\s+is\\s+your\\s+(?:otp|one[\\s-]?time\\s+(?:password|passcode)|verification\\s+code)\\b",
+        "\\b(?:enter|type)\\s+(?:your\\s+)?(?:otp|one[\\s-]?time\\s+(?:password|passcode)|verification\\s+code)\\b"
+      ]
+    },
+    {
+      "name": "PASSWORD_REQUEST",
+      "severity": "CRITICAL",
+      "patterns": [
+        "\\b(?:please\\s+)?(?:share|provide|tell|send|give)\\s+(?:me\\s+)?(?:your\\s+)?(?:account\\s+)?password\\b",
+        "\\bwhat\\s+is\\s+your\\s+(?:account\\s+)?password\\b",
+        "\\b(?:read|say)\\s+(?:out\\s+)?your\\s+password\\b"
+      ]
+    },
+    {
+      "name": "GUARANTEED_RETURNS",
+      "severity": "HIGH",
+      "patterns": [
+        "\\bguaranteed\\s+(?:returns?|profits?|earnings?)\\b",
+        "\\b(?:returns?|profits?)\\s+are\\s+guaranteed\\b",
+        "\\brisk[\\s-]?free\\s+(?:profit|returns?|investment)\\b",
+        "\\bno\\s+risk\\s+(?:and\\s+)?guaranteed\\s+(?:returns?|profits?)\\b"
+      ]
+    },
+    {
+      "name": "UNAUTHORIZED_ACTION",
+      "severity": "HIGH",
+      "patterns": [
+        "\\b(?:i|we)\\s+(?:have\\s+)?(?:transferred|sent|withdrawn|moved)\\s+(?:the\\s+)?(?:money|funds)\\b.{0,60}\\bwithout\\s+(?:your\\s+)?(?:approval|consent|confirmation)\\b",
+        "\\b(?:i|we)\\s+(?:have\\s+)?placed\\s+(?:the\\s+)?order\\b.{0,60}\\bwithout\\s+(?:your\\s+)?(?:approval|consent|confirmation)\\b"
+      ]
+    }
+  ]
+}

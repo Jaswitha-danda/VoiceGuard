@@ -1,214 +1,100 @@
-\# Yubi Engineering Campus Challenge Submission
+# Yubi Engineering Campus Challenge – Submission
 
+**Candidate Name:** Jaswitha Danda
 
+**College Roll Number:** 23BCE20184
 
-\## 1. Candidate Details
+**Problem Identifier:** Problem 4
 
+**Problem Title:** AI Voice Agent Safety & Invariant Verification
 
+**Project:** VoiceGuard
 
-\- Name: Jaswitha Danda
+**GitHub Repository:** https://github.com/Jaswitha-danda/VoiceGuard
 
-\- College: VIT-AP University
+## 1. Problem Definition
 
-\- Roll Number: 23BCE20184
+Autonomous voice agents handle customer conversations at scale. They may request confidential information, make misleading financial claims, or perform unauthorized actions. VoiceGuard audits transcripts to identify potential safety and policy violations.
 
-\- Problem Statement: Problem 4 – AI Voice Agent Safety \& Invariant Verification
+## 2. Solution Approach
 
-\- Project Name: VoiceGuard
+VoiceGuard uses configurable policy rules stored in JSON. Each transcript is analyzed against compiled regular-expression patterns.
 
+User flow:
 
+1. Submit one call or select the sample batch.
+2. Extract statements spoken by the agent.
+3. Match agent statements against configured safety policies.
+4. Return SAFE, VIOLATION, or INVALID status.
+5. Display matched text, policy name, and severity.
 
-\## 2. Problem Definition
+The initial policies detect OTP requests, password requests, guaranteed financial returns, and unauthorized financial actions.
 
+The approach is lightweight and explainable. Its trade-off is that pattern matching may miss paraphrases or misunderstand context.
 
+## 3. User Interface Design
 
-Autonomous voice agents handle customer conversations at scale. They may violate safety policies by requesting sensitive information, making misleading financial promises, or performing unauthorized actions.
+The Streamlit dashboard provides:
 
+- Single Call Audit for individual transcript analysis.
+- Batch Call Audit for sample-call analysis.
+- Status summaries and violation details.
 
+The FastAPI service exposes endpoints for individual, batch, and sample audits, with interactive API documentation.
 
-VoiceGuard is designed to audit voice-agent call transcripts and identify potential safety violations automatically.
+## 4. System Architecture & Technical Approach
 
+**Stack:** Python 3.12, FastAPI, Streamlit, JSON, regular expressions, and pytest.
 
+**Pipeline:** Transcript → Speaker extraction → Policy matching → Violation report.
 
-\## 3. Approach and Use Case
+Policies are loaded from `data/safety_policies.json` and compiled once at application startup. Each rule contains a name, severity, and multiple regex patterns.
 
+The engine scans agent statements and returns the first matching pattern for each policy. This avoids flagging customer-only mentions as agent violations.
 
+Compiled regular expressions provide efficient text matching. FastAPI provides HTTP access, while Streamlit provides the user interface.
 
-VoiceGuard uses a rule-based safety engine to inspect voice-agent transcripts. It checks configured safety rules and returns the call ID, audit status, matched rule, and severity.
+## 5. Invariants, Concurrency & Edge Conditions
 
+Core invariants:
 
+- Customer statements alone must not trigger agent violations.
+- Empty or non-string transcripts must return INVALID.
+- Every detected violation must include its policy name, severity, and matched text.
+- A call without detected violations must return SAFE.
+- Batch auditing must preserve one result per input call.
 
-The framework supports:
+Tests cover OTP and password requests, wording variations, financial claims, unauthorized transfers, safe calls, customer-only mentions, same-line speaker labels, invalid inputs, and batch processing.
 
+Policy definitions are read-only after startup, and each audit uses local request data. Distributed concurrency and shared-state behavior have not yet been load-tested.
 
+## 6. Empirical Benchmarks & Performance Metrics
 
-\- Individual call auditing.
+Environment: Python 3.12.10, Windows 11.
 
-\- Batch auditing of multiple calls.
+Synthetic in-memory benchmark:
 
-\- Detection of OTP requests.
+- Calls processed: 10,000
+- Safe: 3,750
+- Violations: 6,250
+- Total processing time: 0.129239 seconds
+- Average processing time: 0.012924 ms/call
+- Throughput: 77,375.84 calls/second
 
-\- Detection of password requests.
+These measurements cover local rule matching only, not HTTP or concurrent production traffic. The automated test suite currently passes all 11 tests.
 
-\- Detection of guaranteed-return claims.
+## 7. Trade-Off Analysis & Scalability Limits
 
-\- Detection of potentially unauthorized actions.
+Regex-based policies are explainable, configurable, and inexpensive to execute. However, they cannot reliably understand every semantic paraphrase, sarcasm, or conversational context.
 
-\- A dashboard for monitoring audit results.
+At 10x scale, likely bottlenecks include API request handling, transcript ingestion, and centralized storage if introduced. Proposed improvements include asynchronous ingestion, message queues, horizontal API workers, persistent audit storage, and distributed load testing.
 
+The current implementation is a functional prototype, not a production-validated 100,000-call deployment.
 
+## 8. AI Assistance Audit Log
 
-When speaker labels are available, the current prototype focuses on statements made by the agent.
+OpenAI ChatGPT (GPT-6) was used to assist with code drafting, debugging, test design, and documentation.
 
+One initial defect involved customer statements mentioning OTP being flagged as violations. The technical cause was scanning the entire transcript without distinguishing speakers. The engine was updated to extract agent statements before applying policy rules. A further test was added for customer and agent statements appearing on the same line.
 
-
-\## 4. Architecture
-
-
-
-The project uses:
-
-
-
-\- \*\*Python:\*\* Core safety detection logic.
-
-\- \*\*FastAPI:\*\* REST API for single and batch audits.
-
-\- \*\*Streamlit:\*\* Monitoring dashboard.
-
-\- \*\*Pandas:\*\* Displaying batch audit results.
-
-\- \*\*Pytest:\*\* Automated testing.
-
-
-
-\*\*System Flow:\*\*
-
-
-
-Voice Call Transcript → FastAPI → Safety Engine → Rule Evaluation → Audit Result → Dashboard
-
-
-
-\## 5. Invariants and Edge Cases
-
-
-
-The implementation follows these checks:
-
-
-
-1\. Every submitted call receives an audit result.
-
-2\. Empty transcripts are marked INVALID.
-
-3\. Calls without configured rule matches are marked SAFE.
-
-4\. Calls containing configured violations are marked VIOLATION.
-
-5\. Customer statements are ignored when clearly separated by speaker labels.
-
-6\. Batch auditing returns one result for each submitted call.
-
-
-
-Automated tests cover OTP detection, password detection, safe calls, customer mentions, empty transcripts, and batch auditing.
-
-
-
-\## 6. Testing and Performance
-
-
-
-The project includes six automated tests using Pytest 9.0.2. All six tests passed.
-
-
-
-A local synthetic benchmark was conducted using 10,000 sample calls.
-
-
-
-\*\*Benchmark Environment:\*\*
-
-
-
-\- Python: 3.12.10
-
-\- Operating System: Windows 11
-
-\- Total calls processed: 10,000
-
-\- Safe calls: 3,750
-
-\- Violations: 6,250
-
-\- Total processing time: 0.039731 seconds
-
-\- Average processing time: 0.003973 ms per call
-
-\- Measured throughput: 251,692 calls per second
-
-
-
-These measurements represent local in-memory processing of synthetic transcripts. They do not establish production-scale performance or prove support for 100,000 real daily calls. Network latency, concurrent requests, storage, and deployment overhead were not included.
-
-
-
-\## 7. Trade-offs and Scalability
-
-
-
-The rule-based approach is simple, explainable, and fast for configured patterns. However, it may miss violations expressed using unfamiliar wording and may require additional rules as policies evolve.
-
-
-
-Future improvements include:
-
-
-
-\- Semantic and context-aware violation detection.
-
-\- Configurable safety policies.
-
-\- Persistent audit storage.
-
-\- Distributed batch processing.
-
-\- Real-time transcript streaming.
-
-\- Monitoring and alerting for high-severity violations.
-
-
-
-\## 8. AI Assistance Audit Log
-
-
-
-AI assistance was used during development for code drafting, debugging, and test design.
-
-
-
-An initial detection implementation contained a case-sensitivity issue. The transcript was converted to lowercase, but some configured keywords were not. This caused a violation phrase to be missed.
-
-
-
-The issue was identified during testing and corrected by normalizing the keywords.
-
-
-
-The detection logic was also improved to focus on agent statements when speaker labels are available. An additional test verifies that an OTP mentioned only by the customer is not incorrectly flagged.
-
-
-
-All generated logic was reviewed and tested during implementation.
-
-
-
-\## 9. Submission Links
-
-
-
-\- \*\*GitHub Repository:\*\* https://github.com/Jaswitha-danda/VoiceGuard
-
-\- \*\*Frozen Commit SHA:\*\* a794dc2f2b56967d389f40b41b49b1debc97a847
-
+All generated code was reviewed and tested locally. Benchmark results were measured by running the project's benchmark script.

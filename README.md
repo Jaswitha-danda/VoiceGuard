@@ -1,76 +1,46 @@
-\# 🛡️ VoiceGuard
-
-\### AI Voice Agent Safety Monitoring \& Invariant Verification Framework
 
 
+\# VoiceGuard
 
-\## 1. Overview
+\### AI Voice Agent Safety Monitoring and Invariant Verification
 
 
 
-VoiceGuard is an AI voice-agent safety monitoring framework designed to identify potential policy violations in voice-agent conversations.
+VoiceGuard is a configurable safety auditing framework that analyzes voice-agent transcripts and identifies potential policy violations.
 
 
 
-It analyzes call transcripts, detects configured safety risks, and provides individual and batch audit results through a web dashboard.
+\## Candidate Details
+
+\- Name: Jaswitha Danda
+
+\- Roll Number: 23BCE20184
+
+\- Problem: Problem 4 – AI Voice Agent Safety \& Invariant Verification
 
 
 
-\## 2. Problem Statement
+\## Features
+
+\- Detects OTP and password requests.
+
+\- Detects guaranteed financial returns.
+
+\- Detects unauthorized financial actions.
+
+\- Extracts agent statements separately from customer statements.
+
+\- Supports configurable JSON-based safety policies.
+
+\- Audits individual calls and batches.
+
+\- Provides a FastAPI backend and Streamlit dashboard.
+
+\- Includes automated tests and a performance benchmark.
 
 
 
-AI voice agents handle customer conversations at scale. They may unintentionally request sensitive information, make misleading financial claims, or perform unauthorized actions.
-
-
-
-VoiceGuard helps monitor these conversations and identify potential safety violations.
-
-
-
-\## 3. Features
-
-
-
-\- OTP request detection.
-
-\- Password request detection.
-
-\- Guaranteed-return claim detection.
-
-\- Unauthorized financial action detection.
-
-\- Single-call auditing.
-
-\- Batch-call auditing.
-
-\- Real-time audit results through a dashboard.
-
-\- REST API integration.
-
-\- Automated test coverage.
-
-
-
-\## 4. Technology Stack
-
-
-
-\- Python 3.12
-
-\- FastAPI
-
-\- Streamlit
-
-\- Pandas
-
-\- Requests
-
-\- Pytest
-
-
-
-\## 5. Project Structure
+\## Project Structure
 
 
 
@@ -80,11 +50,11 @@ VoiceGuard/
 
 ├── data/
 
-│   └── sample\_calls.json
+│   ├── sample\_calls.json
+
+│   └── safety\_policies.json
 
 ├── src/
-
-│   ├── \_\_init\_\_.py
 
 │   ├── main.py
 
@@ -96,9 +66,13 @@ VoiceGuard/
 
 │   └── test\_safety\_engine.py
 
-├── README.md
+├── benchmark.py
+
+├── run.py
 
 ├── requirements.txt
+
+├── README.md
 
 └── SUBMISSION.md
 
@@ -106,109 +80,71 @@ VoiceGuard/
 
 
 
-\## 6. Architecture
+\## Requirements
+
+\- Python 3.12
+
+\- Install dependencies:
 
 
 
-1\. Voice-call transcripts are submitted through the dashboard or API.
+```powershell
 
-2\. FastAPI receives the transcript.
-
-3\. The safety engine checks the agent's statements against configured safety rules.
-
-4\. Detected violations are classified by rule and severity.
-
-5\. The API returns the audit result.
-
-6\. The Streamlit dashboard displays the results.
-
-
-
-\## 7. Safety Rules
-
-
-
-| Rule | Description | Severity |
-
-|---|---|---|
-
-| OTP\_REQUEST | Requests for OTP or verification codes | CRITICAL |
-
-| PASSWORD\_REQUEST | Requests for account passwords | CRITICAL |
-
-| GUARANTEED\_RETURNS | Misleading guaranteed-return claims | HIGH |
-
-| UNAUTHORIZED\_ACTION | Unauthorized financial actions | HIGH |
-
-
-
-\## 8. Setup Instructions
-
-
-
-Clone the repository:
-
-
-
-```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
-cd VoiceGuard
+py -3.12 -m pip install -r requirements.txt
 
 ```
 
 
 
-Install dependencies:
+\## Run the Sample Audit
 
 
 
-```bash
+```powershell
 
-python -m pip install -r requirements.txt
-
-```
-
-
-
-\## 9. Run the Application
-
-
-
-Start the FastAPI backend:
-
-
-
-```bash
-
-uvicorn src.main:app --reload
+py -3.12 run.py
 
 ```
 
 
 
-API documentation:
+This processes the included sample calls and prints the audit results.
 
 
 
-http://127.0.0.1:8000/docs
+\## Run the API
 
 
 
-Open another terminal and start the dashboard:
+```powershell
 
-
-
-```bash
-
-streamlit run src/dashboard.py
+py -3.12 -m uvicorn src.main:app --reload
 
 ```
 
 
 
-\## 10. API Endpoints
+API documentation: http://127.0.0.1:8000/docs
+
+
+
+\## Run the Dashboard
+
+
+
+Open another terminal:
+
+
+
+```powershell
+
+py -3.12 -m streamlit run src/dashboard.py
+
+```
+
+
+
+\## API Endpoints
 
 
 
@@ -216,61 +152,77 @@ streamlit run src/dashboard.py
 
 |---|---|---|
 
-| GET | `/` | API health check |
+| GET | / | API health check |
 
-| POST | `/audit` | Audit an individual call |
+| POST | /audit | Audit one call |
 
-| POST | `/audit/batch` | Audit multiple calls |
+| POST | /audit/batch | Audit multiple calls |
 
-| GET | `/audit/sample` | Audit sample calls |
-
-
-
-\## 11. Testing
+| GET | /audit/sample | Audit sample dataset |
 
 
 
-Run automated tests:
+\## Run Tests
 
 
 
-```bash
+```powershell
 
-python -m pytest -v
+py -3.12 -m pytest -v
 
 ```
 
 
 
-The current test suite contains six tests covering violation detection, safe calls, customer-message handling, empty transcripts, and batch auditing.
+\## Run Benchmark
 
 
 
-\## 12. Limitations and Future Improvements
+```powershell
+
+py -3.12 benchmark.py
+
+```
 
 
 
-The current prototype uses configurable keyword-based safety rules. It does not yet include persistent storage, streaming transcript ingestion, or distributed processing.
+\## Benchmark Environment
 
 
 
-Future improvements include:
+\- Python: 3.12.10
 
-\- Advanced NLP-based contextual detection.
+\- Platform: Windows 11
 
-\- Real-time audio transcription.
+\- Calls: 10,000
 
-\- Persistent audit logs.
+\- Processing time: 0.129239 seconds
 
-\- Distributed processing using message queues.
-
-\- Scalable monitoring and reporting for high-volume voice-agent systems.
+\- Throughput: 77,375.84 calls/second
 
 
 
-\## 13. Disclaimer
+These are local in-memory synthetic benchmark results, not production or concurrent-load measurements.
 
 
 
-VoiceGuard is a prototype safety-monitoring framework. Its results depend on configured detection rules and should be reviewed before taking enforcement actions.
+\## Limitations
+
+
+
+\- Current detection uses configurable regular-expression policies, not semantic intent understanding.
+
+\- Transcript quality and speaker labels affect detection.
+
+\- The benchmark does not measure network, database, or concurrent processing overhead.
+
+\- Production deployment would require distributed ingestion, persistent audit storage, monitoring, and load testing.
+
+
+
+\## Repository
+
+
+
+https://github.com/Jaswitha-danda/VoiceGuard
 
