@@ -6,15 +6,15 @@
 
 
 
-\- \*\*Name:\*\* Jaswitha Danda
+\- Name: Jaswitha Danda
 
-\- \*\*College:\*\* VIT-AP University
+\- College: VIT-AP University
 
-\- \*\*Roll Number:\*\* 23BCE20184
+\- Roll Number: 23BCE20184
 
-\- \*\*Problem Statement:\*\* Problem 4 – AI Voice Agent Safety \& Invariant Verification
+\- Problem Statement: Problem 4 – AI Voice Agent Safety \& Invariant Verification
 
-\- \*\*Project Name:\*\* VoiceGuard
+\- Project Name: VoiceGuard
 
 
 
