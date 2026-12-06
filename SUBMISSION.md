@@ -210,5 +210,5 @@ All generated logic was reviewed and tested during implementation.
 
 \- \*\*GitHub Repository:\*\* https://github.com/Jaswitha-danda/VoiceGuard
 
-\- \*\*Frozen Commit SHA:\*\* 6d28baf15912853747824696d974e3a51e96ed8a
+\- \*\*Frozen Commit SHA:\*\* a794dc2f2b56967d389f40b41b49b1debc97a847
 
