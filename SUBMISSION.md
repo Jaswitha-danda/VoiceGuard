@@ -192,7 +192,7 @@ All generated logic was reviewed and tested during implementation.
 
 
 
-\- \*\*GitHub Repository:\*\* \[Add your GitHub repository URL]
+\- \*\*GitHub Repository:\*\* https://github.com/Jaswitha-danda/VoiceGuard
 
-\- \*\*Frozen Commit SHA:\*\* \[Add final commit SHA]
+\- \*\*Frozen Commit SHA:\*\* fc47dd587cca4dc07a56f656f58ede64a9cc5dde
 
